@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.tsx';
+import { listArticles } from '../lib/api';
+const tab = (new URL(Astro.request.url)).searchParams.get('tab') || 'saved';
+const saved = await listArticles({ saved: true, page_size: 50 });
+const interesting = await listArticles({ interesting: true, page_size: 50 });
+---
+<Base title="BittyNews — Library">
+  <div class="tabs">
+    <a class={`tab ${tab==='saved'?'active':''}`} href="/library?tab=saved">Saved</a>
+    <a class={`tab ${tab==='interesting'?'active':''}`} href="/library?tab=interesting">Interesting</a>
+  </div>
+
+  <div class="grid">
+    {(tab==='saved' ? saved.items : interesting.items).map((item)=> (
+      <ArticleCard item={item} onOpen={(id:number)=>{ (window as any).openDrawer(id); }} client:load />
+    ))}
+  </div>
+</Base>

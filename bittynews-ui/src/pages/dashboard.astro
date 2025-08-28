@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getStats } from '../lib/api';
+const s = await getStats();
+const aiPct = s.total ? Math.round((s.ai_relevant / s.total) * 100) : 0;
+---
+<Base title="BittyNews — Dashboard">
+  <div class="tile-grid">
+    <div class="tile"><h3>Total</h3><p>{s.total}</p></div>
+    <div class="tile"><h3>AI Relevant</h3><p>{s.ai_relevant} ({aiPct}%)</p></div>
+    <div class="tile"><h3>Saved</h3><p>{s.saved}</p></div>
+    <div class="tile"><h3>Interesting</h3><p>{s.interesting}</p></div>
+  </div>
+  <h3 style="margin-top:18px">Sources</h3>
+  <ul>
+    {s.sources?.map((x:any)=>(<li>{x.name}: {x.count}</li>))}
+  </ul>
+</Base>

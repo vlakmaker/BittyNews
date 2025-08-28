@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+const { title = 'BittyNews' } = Astro.props;
+const url = Astro.url.pathname;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a href="/" class={url === '/' ? 'active' : ''}>BittyNews</a>
+        <a href="/dashboard" class={url.startsWith('/dashboard') ? 'active' : ''}>Dashboard</a>
+        <a href="/library" class={url.startsWith('/library') ? 'active' : ''}>Library</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

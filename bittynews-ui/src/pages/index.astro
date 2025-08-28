@@ -1,1 +1,57 @@
-<p class="text-blue-500 text-xl font-bold">✅ Tailwind is really working now</p>
+---
+import Base from '../layouts/Base.astro';
+import Filters from '../components/Filters.tsx';
+import ArticleCard from '../components/ArticleCard.tsx';
+import ArticleDrawer from '../components/ArticleDrawer.tsx';
+import { listArticles, getStats } from '../lib/api';
+
+const url = new URL(Astro.request.url);
+const q = url.searchParams.get('q') || undefined;
+const ai = url.searchParams.get('ai') || undefined;
+const source = url.searchParams.get('source') || undefined;
+const page = parseInt(url.searchParams.get('page') || '1');
+
+const data = await listArticles({ q, ai, source, page, page_size: 20 });
+const stats = await getStats();
+const sources = stats.sources?.map((s:any) => s.name) || [];
+
+const toQS = (params:Record<string, any>) => {
+  const sp = new URLSearchParams();
+  for (const [k,v] of Object.entries(params)) if (v !== undefined && v !== null && v !== '') sp.set(k, String(v));
+  return `?${sp.toString()}`;
+}
+---
+<Base title="BittyNews — Browse">
+  <Filters client:load onChange={(p)=>{ const u=new URL(window.location.href); Object.entries(p).forEach(([k,v])=>{ if(v===undefined) u.searchParams.delete(k); else u.searchParams.set(k,String(v)); }); u.searchParams.set('page','1'); window.location.href=u.toString(); }} sources={sources} />
+
+  <div class="grid" id="list">
+    {data.items.map((item) => (
+      <ArticleCard item={item} onOpen={(id:number)=>{ (window as any).openDrawer(id); }} client:load />
+    ))}
+  </div>
+
+  <nav style="display:flex; justify-content:space-between; margin-top:14px;">
+    {page>1 ? <a class="button" href={toQS({ q, ai, source, page: page-1 })}>← Prev</a> : <span />}
+    {data.items.length === 20 ? <a class="button" href={toQS({ q, ai, source, page: page+1 })}>Next →</a> : <span />}
+  </nav>
+
+  <script>
+    // tiny global to open drawer island
+    window.openDrawer = async (id) => {
+      const mod = await import('../components/ArticleDrawer.tsx');
+      const { createElement } = await import('react');
+      const ReactDOM = await import('react-dom/client');
+      const container = document.getElementById('drawer-root') ?? (() => {
+        const d = document.createElement('div');
+        d.id = 'drawer-root';
+        document.body.appendChild(d);
+        return d;
+      })();
+      const prev = window.__drawerRoot;
+      if (prev?.unmount) prev.unmount();
+      const root = ReactDOM.createRoot(container);
+      window.__drawerRoot = root;
+      root.render(createElement(mod.default, { id, onClose: () => root.unmount() }));
+    };
+  </script>
+</Base>

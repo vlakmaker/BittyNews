@@ -15,10 +15,10 @@ services:
     ports:
       - "8070:8000"
     restart: unless-stopped
-    labels:
+    # labels:
       # Traefik labels (uncomment when ready)
-      # - "traefik.enable=true"
-      # - "traefik.http.routers.bittyapi.rule=Host(`api.bittygpt.com`)"
-      # - "traefik.http.services.bittyapi.loadbalancer.server.port=8000"
-      # - "traefik.http.routers.bittyapi.tls=true"
-      # - "traefik.http.routers.bittyapi.tls.certresolver=letsencrypt"
+      # traefik.enable: "true"
+      # traefik.http.routers.bittyapi.rule: "Host(`api.bittygpt.com`)"
+      # traefik.http.services.bittyapi.loadbalancer.server.port: "8000"
+      # traefik.http.routers.bittyapi.tls: "true"
+      # traefik.http.routers.bittyapi.tls.certresolver: "letsencrypt"
