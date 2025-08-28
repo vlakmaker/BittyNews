@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      - BITTYNEWS_UI_ORIGIN=${BITTYNEWS_UI_ORIGIN:-http://localhost:4321}
+      - BITTYNEWS_WRITE_KEY=${BITTYNEWS_WRITE_KEY:-change-me-in-production}
+      - BITTYNEWS_DB=/data/bittynews.db
+    volumes:
+      - ./data:/data
+      - ./bittynews.db:/data/bittynews.db
+    ports:
+      - "8070:8000"
+    restart: unless-stopped
+    labels:
+      # Traefik labels (uncomment when ready)
+      # - "traefik.enable=true"
+      # - "traefik.http.routers.bittyapi.rule=Host(`api.bittygpt.com`)"
+      # - "traefik.http.services.bittyapi.loadbalancer.server.port=8000"
+      # - "traefik.http.routers.bittyapi.tls=true"
+      # - "traefik.http.routers.bittyapi.tls.certresolver=letsencrypt"
