@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Container from "./Container";
 import bar from "./Filters.module.css";
 
 type Props = { onChange: (p: Record<string, any>) => void; sources?: string[] };
@@ -18,8 +17,7 @@ export default function Filters({ onChange, sources = [] }: Props) {
   }
 
   return (
-    <Container>
-      <div className={bar.bar}>
+    <div className={bar.bar}>
         <input
           className={bar.input}
           placeholder="Search…"
@@ -44,6 +42,5 @@ export default function Filters({ onChange, sources = [] }: Props) {
           Apply
         </button>
       </div>
-    </Container>
   );
 }
