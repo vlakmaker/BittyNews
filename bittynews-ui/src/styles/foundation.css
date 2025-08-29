@@ -1,0 +1,16 @@
+:root{
+  --container-max: 1240px;
+  --container-pad: 16px;    /* left/right page padding */
+  --gutter: 16px;           /* grid gap + vertical rhythm */
+  --surface: #161b22;
+  --border:  #30363d;
+}
+
+/* Make borders/padding not change box width */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Remove random defaults that shift alignment */
+html, body { margin: 0; padding: 0; }
+
+/* Optional: avoid layout wiggle when scrollbar appears */
+html { scrollbar-gutter: stable; }

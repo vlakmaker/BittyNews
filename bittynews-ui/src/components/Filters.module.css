@@ -1,0 +1,66 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  /* no side margins */
+  padding: 10px 12px;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  background: #161b22;
+  margin-bottom: 16px;
+  /* matches grid rhythm */
+  width: 100%;
+  /* fill container width exactly */
+}
+
+/* normalize form elements */
+.bar input,
+.bar select,
+.bar button {
+  font: inherit;
+  margin: 0;
+}
+
+/* search input */
+.input {
+  flex: 1;
+  min-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #c9d1d9;
+  border-radius: 10px;
+  outline: none;
+}
+
+/* dropdowns */
+.select {
+  padding: 8px 12px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #c9d1d9;
+  border-radius: 10px;
+}
+
+/* apply button */
+.button {
+  padding: 8px 14px;
+  border: 1px solid #2f81f7;
+  background: #2f81f7;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: .95;
+}
+
+/* optional: keep filters visible while scrolling (use if you want) */
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #0d1117;
+}
